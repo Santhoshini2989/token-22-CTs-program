@@ -1,0 +1,28 @@
+[package]
+name = "remittance_stablecoin"
+version = "0.1.0"
+description = "Remittance stablecoin on Token-2022 with TransferFee, MetadataPointer, DefaultAccountState, MintCloseAuthority, PermanentDelegate, and ConfidentialTransfers"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "remittance_stablecoin"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "1.1.2"
+anchor-spl = { version = "1.1.2", features = ["token_2022", "token_2022_extensions", "associated_token"] }
+bytemuck = "1.24.0"
+spl-pod = "0.7"
+spl-token-2022-interface = "2.1.0"
+spl-token-metadata-interface = "0.8.0"
